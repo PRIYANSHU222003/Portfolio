@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --light-text: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-left: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            color: var(--light-color);
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .section {
+            padding: 30px 40px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+        
+        .summary-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-category {
+            margin-bottom: 15px;
+        }
+        
+        .skill-category h4 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .skills-list {
+            list-style: none;
+        }
+        
+        .skills-list li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skills-list li::before {
+            content: '•';
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+        
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .item-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        
+        .item-date {
+            color: var(--light-text);
+            font-style: italic;
+        }
+        
+        .item-subtitle {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+        
+        .item-description {
+            margin-top: 8px;
+        }
+        
+        .project-item {
+            margin-bottom: 20px;
+        }
+        
+        .project-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .project-title::before {
+            content: '🔹';
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-pic {
+                margin: 20px auto 0;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .item-header {
+                flex-direction: column;
+            }
+            
+            .item-date {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <header>
+            <div class="header-text">
+                <h1>PRIYANSHU RAJPUT</h1>
+                <div class="title">Web Developer</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <img src="https://placehold.co/16x16" alt="Email icon" style="margin-right: 5px;" onerror="this.style.display='none'">
+                       priyanshu.rajput2023@ssipmt.com
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://placehold.co/16x16" alt="Phone icon" style="margin-right: 5px;" onerror="this.style.display='none'">
+                        9329213611
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://placehold.co/16x16" alt="Location icon" style="margin-right: 5px;" onerror="this.style.display='none'">
+                        RAIPUR,C.G.,INDIA
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://placehold.co/16x16" alt="LinkedIn icon" style="margin-right: 5px;" onerror="this.style.display='none'">
+                        linkedin.com/in/PRIYANSHU RAJPUT
+                    </div>
+                    <div class="contact-item">
+                        <img src="https://placehold.co/16x16" alt="GitHub icon" style="margin-right: 5px;" onerror="this.style.display='none'">
+                        github.com/priyanshu222003
+                    </div>
+                </div>
+            </div>
+            <img src="Screenshot 2025-06-27 090936.png" alt="Professional headshot of John Doe, male, 30s, wearing business casual attire" class="profile-pic" onerror="this.style.display='none'">
+        </header>
+        
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary-text">
+                Results-driven software engineer, specializing in JavaScript, React, and Node.js. 
+                Proven track record of designing scalable web applications and leading development teams. 
+                Passionate about creating efficient, maintainable code and mentoring junior developers. 
+                Strong problem solver with expertise in cloud architecture and DevOps practices.
+            </p>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h4>Programming Languages</h4>
+                    <ul class="skills-list">
+                        <li>JavaScript (ES6+)</li>
+                        <li>TypeScript</li>
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C#</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Frontend</h4>
+                    <ul class="skills-list">
+                        <li>React.js</li>
+                        <li>Vue.js</li>
+                        <li>HTML5 &amp; CSS3</li>
+                        <li>Responsive Design</li>
+                        <li>Redux</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Backend</h4>
+                    <ul class="skills-list">
+                        <li>Node.js</li>
+                        <li>Express</li>
+                        <li>Django</li>
+                        <li>.NET Core</li>
+                        <li>RESTful APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Other</h4>
+                    <ul class="skills-list">
+                        <li>AWS</li>
+                        <li>Docker</li>
+                        <li>CI/CD</li>
+                        <li>Agile Methodologies</li>
+                        <li>Unit Testing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+       
+        
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div class="item-header">
+                    <div class="item-title">Bachelor of Technology in Computer Science</div>
+                    <div class="item-date">2023 - 2027</div>
+                </div>
+                <div class="item-subtitle">SSIPMT, Raipur</div>
+                <div class="item-description">
+                    Specialized in Artificial Intelligence and Machine Learning. Thesis on "Deep Learning Applications in Computer Vision".
+                </div>
+            </div>
+            
+           
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-item">
+                <div class="project-title">Stocks Prediction App</div>
+                <div class="item-description">
+                    Developed a full-stack application for predicting stock prices using machine learning algorithms. Implemented real-time data fetching, model training, and visualization features.
+                </div>
+            </div>
+            
+            <div class="project-item">
+                <div class="project-title">Password Manager</div>
+                <div class="item-description">
+                    Developed a secure password manager application with end-to-end encryption. Features include automatic password generation, secure storage, and seamless synchronization across devices.
+                </div>
+            </div>
+            
+            <div class="project-item">
+                <div class="project-title">Smart To-Do List App</div>
+                <div class="item-description">
+                    Developed a cross-platform task management application using React Native. Implemented features like voice commands, location-based reminders, and seamless synchronization across devices.
+                </div>
+            </div>
+        </section>
+        
+        <footer class="no-print">
+            Last updated: <span id="current-date"></span>
+        </footer>
+    </div>
+
+    <script>
+        // Simple script to update the current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric'
+        });
+        
+        // Print functionality could be added with a print button if needed
+        // document.querySelector('.print-btn').addEventListener('click', () => window.print());
+    </script>
+</body>
+</html>
